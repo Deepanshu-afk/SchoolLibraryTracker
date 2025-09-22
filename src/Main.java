@@ -23,6 +23,12 @@ public class Main {
             studentMap.put(s.getId(), s);
         }
 
+        System.out.println("Students whose names start with 'R':");
+        for (Student s : students) {
+            if (s.getName().startsWith("R")) {
+                System.out.println(s.getName());
+            }
+        }
 
     }
 }
