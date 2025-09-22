@@ -30,5 +30,16 @@ public class Main {
             }
         }
 
+        String fileName = "library.txt";
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(fileName))) {
+            for (Student s : students) {
+                writer.write(s.toString());
+                writer.newLine();
+            }
+            System.out.println(fileName);
+        } catch (IOException e) {
+            System.out.println("Error writing file: " + e.getMessage());
+        }
+
     }
 }
