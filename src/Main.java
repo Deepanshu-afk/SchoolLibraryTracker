@@ -71,5 +71,6 @@ public class Main {
             System.out.println("\nStudent with maximum books borrowed: " + maxBooksStudent.getName());
         }
 
+        loadedStudents.removeIf(s -> s.getBorrowedBooks().isEmpty());
     }
 }
