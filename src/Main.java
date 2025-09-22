@@ -97,6 +97,20 @@ public class Main {
         String newBook = "Physics";
         if (mergedMap.containsKey(updateId)) {
             mergedMap.get(updateId).addBook(newBook);
+
+            try (BufferedWriter writer = new BufferedWriter(new FileWriter(fileName))) {
+                for (Student s : mergedList) {
+                    writer.write(s.toString());
+                    writer.newLine();
+                }
+            } catch (IOException e) {
+                System.out.println("Error writing file: " + e.getMessage());
+            }
+
+            System.out.println("\nFinal Student Records:");
+            for (Student s : mergedList) {
+                System.out.println(s);
+            }
         }
     }
 }
