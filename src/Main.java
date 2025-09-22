@@ -41,5 +41,20 @@ public class Main {
             System.out.println("Error writing file: " + e.getMessage());
         }
 
+        List<Student> loadedStudents = new ArrayList<>();
+        try (BufferedReader reader = new BufferedReader(new FileReader(fileName))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                String[] parts = line.split("\\|");
+                int id = Integer.parseInt(parts[0]);
+                String name = parts[1];
+                List<String> books = parts.length > 2 && !parts[2].isEmpty() ?
+                        Arrays.asList(parts[2].split(",")) : new ArrayList<>();
+                loadedStudents.add(new Student(id, name, books));
+            }
+        } catch (IOException e) {
+            System.out.println("Error reading file: " + e.getMessage());
+        }
+
     }
 }
