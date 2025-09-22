@@ -36,6 +36,12 @@ class Student {
         return borrowedBooks;
     }
 
+    public void addBook(String book) {
+        if (!borrowedBooks.contains(book)) {
+            borrowedBooks.add(book);
+        }
+    }
+
     @Override
     public String toString() {
         return id + "|" + name + "|" + String.join(",", borrowedBooks);

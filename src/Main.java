@@ -92,5 +92,11 @@ public class Main {
         for (Student s : newStudents) mergedMap.putIfAbsent(s.getId(), s);
 
         List<Student> mergedList = new ArrayList<>(mergedMap.values());
+
+        int updateId = 102;
+        String newBook = "Physics";
+        if (mergedMap.containsKey(updateId)) {
+            mergedMap.get(updateId).addBook(newBook);
+        }
     }
 }
