@@ -16,6 +16,12 @@ public class Main {
         for (Student s : students) {
             System.out.println(s.getName() + " has " + s.getBorrowedBooks().size() + " book.");
         }
+        // ----- Set & Map Operations -----
+        HashSet<String> uniqueBooks = new HashSet<>(Arrays.asList("Maths", "Science", "English", "History"));
+        HashMap<Integer, Student> studentMap = new HashMap<>();
+        for (Student s : students) {
+            studentMap.put(s.getId(), s);
+        }
 
 
     }
