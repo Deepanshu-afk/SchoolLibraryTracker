@@ -56,5 +56,13 @@ public class Main {
             System.out.println("Error reading file: " + e.getMessage());
         }
 
+        String searchBook = "Science";
+        System.out.println("\nStudents who borrowed '" + searchBook + "':");
+        for (Student s : loadedStudents) {
+            if (s.getBorrowedBooks().contains(searchBook)) {
+                System.out.println(s.getName());
+            }
+        }
+
     }
 }
