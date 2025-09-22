@@ -81,5 +81,16 @@ public class Main {
         for (String name : sortedNames) {
             System.out.println(name);
         }
+
+        // Merge two lists without duplicates
+        List<Student> newStudents = Arrays.asList(
+                new Student(106, "Amit", Arrays.asList("Maths")),
+                new Student(105, "Sara", Arrays.asList("Science")) // duplicate ID
+        );
+        Map<Integer, Student> mergedMap = new HashMap<>();
+        for (Student s : loadedStudents) mergedMap.put(s.getId(), s);
+        for (Student s : newStudents) mergedMap.putIfAbsent(s.getId(), s);
+
+        List<Student> mergedList = new ArrayList<>(mergedMap.values());
     }
 }
