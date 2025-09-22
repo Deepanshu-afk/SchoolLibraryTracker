@@ -64,5 +64,12 @@ public class Main {
             }
         }
 
+        Student maxBooksStudent = loadedStudents.stream()
+                .max(Comparator.comparingInt(s -> s.getBorrowedBooks().size()))
+                .orElse(null);
+        if (maxBooksStudent != null) {
+            System.out.println("\nStudent with maximum books borrowed: " + maxBooksStudent.getName());
+        }
+
     }
 }
