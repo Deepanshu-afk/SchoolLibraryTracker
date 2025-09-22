@@ -72,5 +72,14 @@ public class Main {
         }
 
         loadedStudents.removeIf(s -> s.getBorrowedBooks().isEmpty());
+
+        TreeSet<String> sortedNames = new TreeSet<>();
+        for (Student s : loadedStudents) {
+            sortedNames.add(s.getName());
+        }
+        System.out.println("\nSorted Student Names:");
+        for (String name : sortedNames) {
+            System.out.println(name);
+        }
     }
 }
