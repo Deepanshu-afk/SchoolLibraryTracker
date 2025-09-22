@@ -1,0 +1,3 @@
+101|Neha|Maths,Science102
+105|Sara|Science
+106|Amit|Maths
